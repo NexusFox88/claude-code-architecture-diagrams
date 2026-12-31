@@ -27,13 +27,37 @@ const cases = {
   },
   sql: {
     title:'Why did the agent return $90?', color:'#f6f5ec', guide:'examples/langchain-sql-agent',
-    intro:'Two $30 orders contain tea. One has two tea lines. All three queries compile. Compare the SQLite results at the orange check.',
+    intro:'Two $30 orders contain tea. One has two tea lines. All three queries compile. Compare the SQLite results after the orange check.',
     steps:[]
   }
 }
 const queries = await (await fetch('queries.json')).json()
 cases.sql.steps = queries.map(q=>[q.name,'langchain-sql-agent',q.why,q.sql+'\n\nResult  $'+q.total])
 let key, step, view
+// Style the actual renderer paths in a temporary image. The downloadable SVG stays intact.
+let generation=0, highlighted
+async function showPlate(src){
+  const id=++generation
+  const plate=el('plate')
+  if(highlighted) URL.revokeObjectURL(highlighted)
+  highlighted=null
+  plate.src=src
+  if(key!=='aws') return
+  const filter=step ? '[data-from="db"][data-to="standby"]' :
+    '[data-from="web_b"][data-to="api_b"], [data-from="api_b"][data-to="db"]'
+  const raw=await (await fetch(src)).text()
+  if(id!==generation) return
+  const svg=new DOMParser().parseFromString(raw,'image/svg+xml')
+  for(const edge of svg.querySelectorAll('path[data-connector]')){
+    if(edge.matches(filter)){
+      edge.setAttribute('stroke',step?'#7539bc':'#c44500')
+      edge.setAttribute('stroke-width','7')
+    }else edge.setAttribute('opacity','.32')
+  }
+  highlighted=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}))
+  plate.src=highlighted
+}
+
 function paint(){
   const item=cases[key]
   const [label,file,detail,proof]=item.steps[step]
@@ -43,7 +67,8 @@ function paint(){
   el('proof').textContent=proof
   el('download').href=base+'.isotopo.json'
   el('stage').style.setProperty('--paper',item.color)
-  el('stage').href=el('full').href=el('plate').src=src
+  el('stage').href=el('full').href=src
+  showPlate(src)
   el('plate').alt=item.title+' — '+label+'. '+detail
   el('guide').href='https://iso-topology.beauty/'+item.guide
   for(const id of ['iso','top']) el(id).setAttribute('aria-pressed',id===view)
