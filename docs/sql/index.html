@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LangChain SQL agent architecture: the double-counted order · iso-topology</title>
+<meta name="description" content="Orders 41 and 42 cost $30 each. Order 41 has two tea lines and order 42 has one. The question asks for the full value of orders containing tea.">
+<link rel="canonical" href="https://nexusfox88.github.io/claude-code-architecture-diagrams/sql/">
+<link rel="stylesheet" href="../style.css">
+<header><a href="../">All examples</a><a href="https://github.com/NexusFox88/claude-code-architecture-diagrams">Run locally ↗</a></header>
+<main class="case">
+<h1>LangChain SQL agent architecture: the double-counted order</h1>
+<p>Orders 41 and 42 cost $30 each. Order 41 has two tea lines and order 42 has one. The question asks for the full value of orders containing tea.</p>
+<a id="download" href="../#sql">Explore both views →</a>
+<a href="langchain-sql-agent.isotopo.json" download>Download project ↓</a>
+<div class="pair">
+<figure><a href="langchain-sql-agent-top.svg"><img alt="Plan. The SQL agent checks the draft before execution, but valid SQL can still produce the wrong total" src="langchain-sql-agent-top.svg"></a><figcaption>Plan</figcaption></figure>
+<figure><a href="langchain-sql-agent-iso.svg"><img alt="Isometric. The SQL agent checks the draft before execution, but valid SQL can still produce the wrong total" src="langchain-sql-agent-iso.svg"></a><figcaption>Isometric</figcaption></figure>
+</div>
+<p>The join returns $90. Deduplicating prices returns $30. EXISTS returns $60 by counting each order once. The SQLite replay checks these results without calling a model.</p>
+<a href="../queries.json">Inspect the three queries ↗</a> · <a href="https://iso-topology.beauty/examples/langchain-sql-agent">Full walkthrough ↗</a>
+</main></html>

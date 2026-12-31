@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code: move reporting reads to an RDS replica · iso-topology</title>
+<meta name="description" content="Orders must write to the primary. Insights can tolerate stale data. A Studio save records both its new name and its locked position.">
+<link rel="canonical" href="https://nexusfox88.github.io/claude-code-architecture-diagrams/cloud/">
+<link rel="stylesheet" href="../style.css">
+<header><a href="../">All examples</a><a href="https://github.com/NexusFox88/claude-code-architecture-diagrams">Run locally ↗</a></header>
+<main class="case">
+<h1>Claude Code: move reporting reads to an RDS replica</h1>
+<p>Orders must write to the primary. Insights can tolerate stale data. A Studio save records both its new name and its locked position.</p>
+<a id="download" href="../#cloud">Explore both views →</a>
+<a href="proposed.isotopo.json" download>Download project ↓</a>
+<div class="pair">
+<figure><a href="proposed-top.svg"><img alt="Plan. Insights connects to Replica while Orders still writes to Primary" src="proposed-top.svg"></a><figcaption>Plan</figcaption></figure>
+<figure><a href="proposed-iso.svg"><img alt="Isometric. Insights connects to Replica while Orders still writes to Primary" src="proposed-iso.svg"></a><figcaption>Isometric</figcaption></figure>
+</div>
+<p>Moving the read replaces one edge. Four other routes and all five positions stay fixed. Run /move-reads in the checkout to try your own proposal.</p>
+<a href="studio.isotopo.json">Download the Studio baseline ↗</a> · <a href="https://iso-topology.beauty/guides/claude-code-architecture-diagram">Full walkthrough ↗</a>
+</main></html>

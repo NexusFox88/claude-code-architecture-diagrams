@@ -40,3 +40,11 @@ nav [aria-current]::before{content:"◆ ";color:#6444d0}
 header{padding:12px 0}nav{padding:12px 0}section{padding:0}#stage{height:55vh}
 h1{font-size:36px}#steps,#download,#guide{margin-top:12px}p{margin:12px 0}
 }
+footer{margin:36px 0;padding:18px 0;border-top:1px solid #cccac3;color:#555;font-size:14px;display:flex;flex-wrap:wrap;gap:20px;order:4}
+footer a,.case a:not(#download){color:#4530a2}
+.case{padding:4vh 0 8vh;display:block}
+.case h1,.case p{max-width:840px}
+.case #download{margin-top:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.pair img{height:min(38vh,380px)}
+@media(max-width:700px){.pair{grid-template-columns:1fr}.pair img{height:auto}.case #download{display:block;margin-bottom:14px}}

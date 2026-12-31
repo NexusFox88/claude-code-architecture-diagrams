@@ -49,6 +49,9 @@ Open http://localhost:8000. The test replays the edit through local MCP, rejects
 
 ## More examples
 
+Read the side-by-side diagrams without running JavaScript:
+[Claude Code](https://nexusfox88.github.io/claude-code-architecture-diagrams/cloud/) · [Cable C17](https://nexusfox88.github.io/claude-code-architecture-diagrams/office/) · [AWS](https://nexusfox88.github.io/claude-code-architecture-diagrams/aws/) · [SQL agent](https://nexusfox88.github.io/claude-code-architecture-diagrams/sql/)
+
 | Question | Try it | Editable source |
 | --- | --- | --- |
 | Which switch port changed on cable C17? | [Compare both projections](https://nexusfox88.github.io/claude-code-architecture-diagrams/#office) | [Before](docs/office/before.isotopo.json) · [After](docs/office/office-network.isotopo.json) |

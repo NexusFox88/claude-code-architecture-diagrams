@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AWS topology: trace an RDS write across two zones · iso-topology</title>
+<meta name="description" content="Web B and API B run in the same zone as the standby. Follow the solid line leaving API B to see where a write actually lands.">
+<link rel="canonical" href="https://nexusfox88.github.io/claude-code-architecture-diagrams/aws/">
+<link rel="stylesheet" href="../style.css">
+<header><a href="../">All examples</a><a href="https://github.com/NexusFox88/claude-code-architecture-diagrams">Run locally ↗</a></header>
+<main class="case">
+<h1>AWS topology: trace an RDS write across two zones</h1>
+<p>Web B and API B run in the same zone as the standby. Follow the solid line leaving API B to see where a write actually lands.</p>
+<a id="download" href="../#aws">Explore both views →</a>
+<a href="aws-dual-az.isotopo.json" download>Download project ↓</a>
+<div class="pair">
+<figure><a href="aws-dual-az-top.svg"><img alt="Plan. Two application tiers write to one RDS primary across the zone boundary" src="aws-dual-az-top.svg"></a><figcaption>Plan</figcaption></figure>
+<figure><a href="aws-dual-az-iso.svg"><img alt="Isometric. Two application tiers write to one RDS primary across the zone boundary" src="aws-dual-az-iso.svg"></a><figcaption>Isometric</figcaption></figure>
+</div>
+<p>Both API instances send writes to the primary in Zone A. The dashed path back to Zone B is synchronous replication. This deployment has no readable standby.</p>
+<a href="aws-dual-az-top.svg">Open the plan SVG ↗</a> · <a href="https://iso-topology.beauty/guides/agent-isometric-cloud-architecture">Full walkthrough ↗</a>
+</main></html>

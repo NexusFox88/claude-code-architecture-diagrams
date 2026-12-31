@@ -1,4 +1,5 @@
 """Rebuild the browser plates and verify the two edits and SQL examples offline."""
+import cases
 import json
 import sqlite3
 import subprocess
@@ -39,6 +40,7 @@ def build():
     if verify('office-network') != 0 or verify('wrong') != 1:
         raise ValueError("Cable ticket must accept only the requested connection")
     check_sql()
+    cases.render('--write' in sys.argv)
     for source in sorted(DOCS.glob('*/*.isotopo.json')):
         if source.name.startswith("wrong."):
             continue
