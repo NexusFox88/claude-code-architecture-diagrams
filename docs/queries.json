@@ -1,0 +1,5 @@
+[
+  {"name":"Join","sql":"SELECT SUM(o.total) FROM orders o JOIN items i ON i.order_id=o.id WHERE i.sku='tea'","total":90,"why":"Order 41 has two tea lines. The join counts its full $30 receipt twice."},
+  {"name":"Distinct","sql":"SELECT SUM(DISTINCT o.total) FROM orders o JOIN items i ON i.order_id=o.id WHERE i.sku='tea'","total":30,"why":"Both receipts cost $30. Deduplicating prices drops a real order."},
+  {"name":"Exists","sql":"SELECT SUM(o.total) FROM orders o WHERE EXISTS (SELECT 1 FROM items i WHERE i.order_id=o.id AND i.sku='tea')","total":60,"why":"Each qualifying order contributes once, even if it includes several tea lines."}
+]
